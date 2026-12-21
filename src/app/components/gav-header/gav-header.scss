@@ -16,6 +16,7 @@ small {
 }
 
 .gav-header__nav-button {
+  display: inline-flex;
   pointer-events: auto;
   z-index: 1;
   padding: 0.25rem;
@@ -33,7 +34,7 @@ small {
   @media screen and (max-width: 64rem) {
     position: fixed;
     bottom: 1rem;
-    
+
     &.left {
       left: 1rem;
     }

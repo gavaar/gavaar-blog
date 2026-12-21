@@ -5,8 +5,8 @@
     .gav-input-select__options {
       --gav-icon__color: #{var(--muted)};
 
-      span:hover,
-      span.selected {
+      button:hover,
+      button.selected {
         --gav-icon__color: #{var(--text)};
       }
     }
@@ -35,10 +35,10 @@
   display: flex;
   gap: 0.25rem;
 
-  gav-input[name="id"] {
+  gav-input[name='id'] {
     flex: 1 0 0;
   }
-  gav-input[name="icon"] {
+  gav-input[name='icon'] {
     width: 4rem;
   }
 }

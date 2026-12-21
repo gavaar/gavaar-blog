@@ -5,7 +5,8 @@
   column-gap: 0.25rem;
 }
 
-gav-icon {
+button {
+  display: inline-flex;
   cursor: pointer;
   padding: 0.25rem;
   border: 1px solid;
@@ -21,13 +22,14 @@ gav-icon {
   gap: 0.25rem;
   border-radius: 2rem;
 
-  &:hover {
+  &:hover,
+  &:focus-within {
     box-shadow: 0 0 2px var(--muted);
 
     .habit-card-actions__settings {
       border-color: transparent;
     }
-    
+
     .habit-card-actions__settings-options {
       --anim__max-width: 6rem;
       display: flex;
@@ -37,6 +39,7 @@ gav-icon {
 
   &:before {
     content: '';
+    pointer-events: none;
     position: absolute;
     top: 0;
     left: 0;

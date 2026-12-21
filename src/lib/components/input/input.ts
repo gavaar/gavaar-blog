@@ -1,7 +1,17 @@
-import { ChangeDetectionStrategy, Component, Optional, Self, ViewEncapsulation, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ControlValueAccessor, NgControl, ReactiveFormsModule } from '@angular/forms';
-import { GavInputType, InputConfig } from './models';
+
 import { GavInputSelect } from './components';
+import { GavInputType, InputConfig } from './input.types';
+
+type InputValue = string | number | null;
 
 @Component({
   selector: 'gav-input',
@@ -15,25 +25,27 @@ import { GavInputSelect } from './components';
   },
 })
 export class GavInput implements ControlValueAccessor {
-  type = input<GavInputType | GavInputType[keyof GavInputType]>(GavInputType.Text);
+  type = input<`${GavInputType}`>(GavInputType.Text);
   options = input<InputConfig>({});
 
   protected disabled = false;
   protected GavInputType = GavInputType;
-  protected inputValue = signal(null);
+  protected inputValue = signal<InputValue>(null);
 
-  constructor(@Optional() @Self() public ngControl: NgControl) {    
+  constructor() {
+    const ngControl = inject(NgControl, { optional: true, self: true });
     if (ngControl) {
       ngControl.valueAccessor = this;
     }
   }
 
-  protected onInputChange(e: any) {
+  protected onInputChange(e: Event) {
+    if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) return;
     e.preventDefault();
 
     switch (this.type()) {
-      case GavInputType.Number:
-      case GavInputType.Slider:
+      case 'number':
+      case 'slider':
         this.onValueChange(+e.target.value);
         break;
       default:
@@ -41,23 +53,23 @@ export class GavInput implements ControlValueAccessor {
         break;
     }
   }
-  
-  protected onValueChange(value: any) {
+
+  protected onValueChange(value: InputValue) {
     this.inputValue.set(value);
     this.onChange(value);
   }
 
   // ControlValueAccessor
-  onChange: any = () => {};
-  onTouch: any = () => {};
+  protected onChange: (value: InputValue) => void = () => undefined;
+  protected onTouch: () => void = () => undefined;
 
-  writeValue(value: any) {
+  writeValue(value: InputValue) {
     this.inputValue.set(value);
   }
-  registerOnChange(fn: any) {
+  registerOnChange(fn: (value: InputValue) => void) {
     this.onChange = fn;
   }
-  registerOnTouched(fn: any) {
+  registerOnTouched(fn: () => void) {
     this.onTouch = fn;
   }
   setDisabledState(isDisabled: boolean): void {

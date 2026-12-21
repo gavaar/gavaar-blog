@@ -1,2 +1,2 @@
 export { GavInput } from './input';
-export { GavInputType } from './models';
+export { GavInputType } from './input.types';

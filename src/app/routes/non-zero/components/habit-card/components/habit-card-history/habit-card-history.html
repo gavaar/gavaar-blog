@@ -1,24 +1,18 @@
-@if (open()) {
+@if (isOpen()) {
   <div
     class="habit-card-history__last-weeks"
     animate.enter="slide-y__grow"
     animate.leave="slide-y__shrink"
   >
     @for (day of lastWeeks[0]; track day) {
-      <ng-container
-        [ngTemplateOutlet]="dayBox"
-        [ngTemplateOutletContext]="{ $implicit: day }"
-      />
+      <ng-container [ngTemplateOutlet]="dayBox" [ngTemplateOutletContext]="{ $implicit: day }" />
     }
   </div>
 }
 
 <div class="habit-card-history__last-weeks">
   @for (day of lastWeeks[1]; track day) {
-    <ng-container
-      [ngTemplateOutlet]="dayBox"
-      [ngTemplateOutletContext]="{ $implicit: day }"
-    />
+    <ng-container [ngTemplateOutlet]="dayBox" [ngTemplateOutletContext]="{ $implicit: day }" />
   }
 </div>
 
@@ -28,6 +22,7 @@
   <span
     class="habit-card-history__day-box"
     [style.background-color]="`var(--habit-card-color_${doneDayValue}, var(--empty-day))`"
-    [class.today]="selectedDay.selectedTimestamp() == day">
+    [class.today]="selectedDay.selectedTimestamp() === day"
+  >
   </span>
 </ng-template>

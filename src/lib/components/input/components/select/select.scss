@@ -6,6 +6,12 @@ gav-input-select {
   justify-content: space-between;
 }
 
+.gav-input-select__trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
 .gav-input-select__caret {
   --gav-icon__color: #{var(--muted)};
   --gav-icon__height: 1rem;

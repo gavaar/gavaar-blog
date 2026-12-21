@@ -16,20 +16,20 @@ export class GavListCache<T> {
 
   constructor(initializer?: Promise<{ [id: string]: T }>) {
     if (initializer) {
-      initializer.then(listMap => this.listMap.set(listMap));
+      initializer.then((listMap) => this.listMap.set(listMap)).catch(console.error);
     }
   }
 
   setSort = (sortFn?: (a: T, b: T) => number) => this.sortFn.set(sortFn || null);
 
-  get = (id?: string): T | undefined => id ? this.listMap()[id] : undefined;
+  get = (id?: string): T | undefined => (id ? this.listMap()[id] : undefined);
   put = (entity: Partial<T> & { id: string }): void => {
     const list = this.listMap();
     const preUpdateEntity = list[entity.id] || {};
     const updatedEntity = { ...preUpdateEntity, ...entity } as T;
     list[entity.id] = updatedEntity;
     this.listMap.set({ ...list });
-  }
+  };
   delete = (id: string): T | undefined => {
     const entity = this.listMap()[id];
     if (entity) {

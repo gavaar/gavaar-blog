@@ -2,54 +2,42 @@
 
 :host {
   display: contents;
-  --habit-card-color_-3: #FA7469;
-  --habit-card-color_-2: #E7978D;
-  --habit-card-color_-1: #D8B5AF;
-  --habit-card-color_0: #BDC2BD;
-  --habit-card-color_1: #A8C6D9;
-  --habit-card-color_2: #72AEE0;
-  --habit-card-color_3: #4795F0;
-  --habit-card-color_goal: #BF98ED;
+  --habit-card-color_-3: #fa7469;
+  --habit-card-color_-2: #e7978d;
+  --habit-card-color_-1: #d8b5af;
+  --habit-card-color_0: #bdc2bd;
+  --habit-card-color_1: #a8c6d9;
+  --habit-card-color_2: #72aee0;
+  --habit-card-color_3: #4795f0;
+  --habit-card-color_goal: #bf98ed;
 }
 
 :host-context(.light) {
-  --habit-card-color_-3: #952F29;
-  --habit-card-color_-2: #A44940;
-  --habit-card-color_-1: #99645D;
+  --habit-card-color_-3: #952f29;
+  --habit-card-color_-2: #a44940;
+  --habit-card-color_-1: #99645d;
   --habit-card-color_0: #707070;
-  --habit-card-color_1: #536F84;
+  --habit-card-color_1: #536f84;
   --habit-card-color_2: #296393;
-  --habit-card-color_3: #124D96;
-  --habit-card-color_goal: #7442A2;
+  --habit-card-color_3: #124d96;
+  --habit-card-color_goal: #7442a2;
 }
 
 .habit-card {
   position: relative;
   display: grid;
   gap: 0.5rem;
-  grid-template-areas: 
-    "header slider"
-    "goals slider"
-    "history slider"
-    "input slider"
-    "actions actions"
-  ;
+  grid-template-areas:
+    'header slider'
+    'goals slider'
+    'history slider'
+    'input slider'
+    'actions actions';
   grid-template-columns: 1fr auto;
   border: 0.125rem solid var(--habit-card-selection);
   border-radius: 0.75rem;
   max-width: min(calc((var(--max-content-width) - 7rem) / 2), 100%);
   padding: 0.75rem;
-
-  &:before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    opacity: 0.05;
-    border-radius: 0.25rem;
-  }
 
   &.disabled {
     user-select: none;
@@ -57,7 +45,7 @@
   }
 }
 
-habit-card-header {
+gav-habit-card-header {
   position: relative;
   grid-area: header;
   cursor: pointer;
@@ -65,10 +53,7 @@ habit-card-header {
   &:before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
+    inset: 0;
   }
 }
 
@@ -91,13 +76,19 @@ habit-card-header {
   text-align: center;
 }
 
-habit-card-goal { grid-area: goals }
+gav-habit-card-goal {
+  grid-area: goals;
+}
 
-habit-card-history { grid-area: history }
+gav-habit-card-history {
+  grid-area: history;
+}
 
-habit-card-input { grid-area: input }
+gav-habit-card-input {
+  grid-area: input;
+}
 
-habit-card-actions {
+gav-habit-card-actions {
   padding-top: 0.25rem;
   grid-area: actions;
 }

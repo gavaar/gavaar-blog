@@ -18,8 +18,8 @@ export type ParsedComponent = {
   id: string;
   content: string;
   type: CompType;
-  input?: { [name: string]: any };
-}
+  input?: { url?: string; language?: string; size?: number };
+};
 
 export type ParsedMap = { [id: string]: ParsedComponent };
-export type ParserFn = (text: string) => { idMap: ParsedMap, updatedText: string };
+export type ParserFn = (text: string) => { idMap: ParsedMap; updatedText: string };

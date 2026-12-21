@@ -1,2 +1,2 @@
-export { GavSidenav } from './sidenav.component';
-export { GavNavCategory, GavNavItem, GavNavUncategorized, GavNavItemInput } from './models';
+export { GavSidenav } from './sidenav';
+export { GavNavCategory, GavNavItem, GavNavUncategorized, GavNavItemInput } from './sidenav.models';

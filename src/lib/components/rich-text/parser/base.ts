@@ -1,6 +1,6 @@
 import { CompType, ParsedComponent, ParsedMap, ParserFn } from '../rich-text.types';
 
-const identifiers = Object.fromEntries(Object.values(CompType).map(key => [key, 0]));
+const identifiers = Object.fromEntries(Object.values(CompType).map((key) => [key, 0]));
 
 type ParserFnInput = {
   initText: string;
@@ -8,8 +8,14 @@ type ParserFnInput = {
   compType: CompType;
   elementType: 'block' | 'inline';
   buildComp: (match: RegExpExecArray) => Pick<ParsedComponent, 'content' | 'input'>;
-}
-export const parserFn = ({ initText, regex, compType, elementType, buildComp }: ParserFnInput): ReturnType<ParserFn> => {
+};
+export const parserFn = ({
+  initText,
+  regex,
+  compType,
+  elementType,
+  buildComp,
+}: ParserFnInput): ReturnType<ParserFn> => {
   const matches = initText.matchAll(regex);
   const idMap: ParsedMap = {};
   let updatedText = initText;
@@ -31,9 +37,9 @@ export const parserFn = ({ initText, regex, compType, elementType, buildComp }: 
   }
 
   return { idMap, updatedText };
-}
+};
 
-export const base: (text: string) => ParsedComponent = text => {
+export const base: (text: string) => ParsedComponent = (text) => {
   const id = `${CompType.Base}_${identifiers[CompType.Base]}`;
 
   const comp: ParsedComponent = {
@@ -45,4 +51,4 @@ export const base: (text: string) => ParsedComponent = text => {
   identifiers[CompType.Base] += 1;
 
   return comp;
-}
+};

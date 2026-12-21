@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
-import { HabitClient } from '@app/clients/non-zero/habit';
 import { DayTracker, HabitCard, HabitEditCard } from './components';
+import { GavRequireAuth } from './directives';
 import { SelectedDayState } from './state/selected-day.state';
 import { GavLoading } from "@app/components";
-import { GavRequireAuth } from '@app/directives';
-import { HabitUtils } from '@app/entities/non-zero';
-import { fromEvent, takeUntil } from 'rxjs';
+import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HabitUtils } from './entities';
+import { HabitClient } from './clients';
 
 @Component({
-  selector: 'non-zero',
+  selector: 'gav-non-zero',
   templateUrl: './non-zero.html',
   styleUrl: './non-zero.scss',
   imports: [HabitCard, DayTracker, HabitEditCard, GavLoading, GavRequireAuth],
@@ -18,10 +18,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class NonZero implements OnInit {
   private habitClient = inject(HabitClient);
-  protected loading = computed(() => !this.habitClient.initialized());
-  protected selectedDayService = inject(SelectedDayState);
+  private selectedDayState = inject(SelectedDayState);
+  protected isLoading = computed(() => !this.habitClient.initialized());
   protected habits = this.habitClient.habits.list;
   protected editing: { [habitId: string]: boolean } = {};
+
 
   private destroyRef = inject(DestroyRef);
 
@@ -32,9 +33,9 @@ export class NonZero implements OnInit {
   }
 
   private refreshHabits(): void {
-    if (this.selectedDayService.today !== HabitUtils.today()) {
+    if (this.selectedDayState.today !== HabitUtils.today()) {
       this.habitClient.forceReinitialization();
-      this.selectedDayService.today = HabitUtils.today();
+      this.selectedDayState.today = HabitUtils.today();
     }
   }
 }

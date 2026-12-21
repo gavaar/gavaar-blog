@@ -1,14 +1,6 @@
-<form
-  class="habit-edit-card"
-  [class.saving]="saving()"
-  [formGroup]="habitForm()"
->
+<form class="habit-edit-card" [class.saving]="isSaving()" [formGroup]="habitForm()">
   <div class="habit-edit-card__identifiers">
-    <gav-input
-      name="id"
-      formControlName="id"
-      [options]="{ placeholder: 'id' }"
-    />
+    <gav-input name="id" formControlName="id" [options]="{ placeholder: 'id' }" />
 
     <gav-input
       name="icon"
@@ -22,10 +14,7 @@
     />
   </div>
 
-  <gav-input
-    formControlName="title"
-    [options]="{ placeholder: 'title' }"
-  />
+  <gav-input formControlName="title" [options]="{ placeholder: 'title' }" />
   <gav-input
     type="textarea"
     formControlName="description"
@@ -35,14 +24,17 @@
   <div class="habit-edit-card__buttons">
     @if (habitId()) {
       <button
+        type="button"
+        aria-label="Cancel"
         class="habit-edit-card__cancel round-button"
-        (click)="cancel.emit()"
+        (click)="closed.emit()"
       >
         <gav-icon icon="plus" />
       </button>
     }
 
     <button
+      [attr.aria-label]="habitId() ? 'Save habit' : 'Add habit'"
       class="habit-edit-card__submit round-button"
       (click)="patchHabit()"
     >

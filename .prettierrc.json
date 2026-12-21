@@ -1,0 +1,11 @@
+{
+  "singleQuote": true,
+  "printWidth": 100,
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": ["src/app/**/*.html", "src/lib/**/*.html"],
+      "options": { "parser": "angular" }
+    }
+  ]
+}

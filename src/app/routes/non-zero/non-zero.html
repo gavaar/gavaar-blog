@@ -1,22 +1,19 @@
-<div class="non-zero" *gav-require-auth>
-  <day-tracker />
+<div class="non-zero" *gavRequireAuth>
+  <gav-day-tracker />
 
-  @if (loading()) {
+  @if (isLoading()) {
     <gav-loading />
   } @else {
     <div class="non-zero__cards">
       @for (habit of habits(); track habit.id) {
         @if (editing[habit.id]) {
-          <habit-edit-card
-            [habitId]="habit.id"
-            (cancel)="editing[habit.id] = false"
-          />
+          <gav-habit-edit-card [habitId]="habit.id" (closed)="editing[habit.id] = false" />
         } @else {
-          <habit-card [habit]="habit" (editHabit)="editing[habit.id] = true" />
+          <gav-habit-card [habit]="habit" (editRequested)="editing[habit.id] = true" />
         }
       }
-  
-      <habit-edit-card />
+
+      <gav-habit-edit-card />
     </div>
   }
 </div>

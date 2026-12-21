@@ -17,20 +17,11 @@
     "importHelpers": true,
     "target": "ES2024",
     "useDefineForClassFields": false,
-    "lib": [
-      "ES2024",
-      "dom"
-    ],
+    "lib": ["ES2024", "dom"],
     "paths": {
-      "@app/*": [
-        "./src/app/*"
-      ],
-      "@lib/*": [
-        "./src/lib/*"
-      ],
-      "@environments/*": [
-        "./src/environments/*"
-      ]
+      "@app/*": ["./src/app/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@environments/*": ["./src/environments/*"]
     },
     "module": "esnext"
   },

@@ -1,21 +1,31 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
+
 import PrismJs from 'prismjs';
+
 import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-markup';
-import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
 
 @Component({
-  selector: 'gav-rich-text__pre',
+  selector: 'gav-rich-text-pre',
   template: `<pre [innerHtml]="parsedCodeBlock()"></pre>`,
-  styles: [`
-    gav-rich-text__pre {
-      display: contents;
-    }
+  styles: [
+    `
+      gav-rich-text-pre {
+        display: contents;
+      }
 
-    .token.operator {
-      background: unset;
-    }
-  `],
+      .token.operator {
+        background: unset;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })

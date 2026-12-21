@@ -12,7 +12,8 @@
       [disabled]="disabled"
       [value]="inputValue()"
       [placeholder]="placeholder"
-      (keyup)="onInputChange($event)" />
+      (keyup)="onInputChange($event)"
+    />
   }
   @case (GavInputType.Textarea) {
     <textarea
@@ -35,14 +36,16 @@
       [disabled]="disabled"
       [value]="inputValue()"
       (pointerup)="!inputValue() && onChange(0)"
-      (input)="onInputChange($event)" />
+      (input)="onInputChange($event)"
+    />
   }
   @case (GavInputType.Select) {
     <gav-input-select
-      [value]="inputValue()"
+      [value]="inputValue()?.toString() ?? null"
+      [label]="label || placeholder || 'Select option'"
       [options]="options().selectOptions || []"
       [template]="options().selectOptionTemplate"
-      (selectOption)="onValueChange($event)"
+      (optionSelected)="onValueChange($event)"
     />
   }
   @default {

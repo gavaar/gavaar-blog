@@ -1,24 +1,26 @@
 :root {
   --background: #121512;
-  --text: #EAEDE7;
-  --primary: #65B891;
-  --secondary: #65A9DD;
-  --warning: #E5B567;
-  --error: #E6877D;
-  --muted: #949C95;
+  --text: #eaede7;
+  --primary: #65b891;
+  --secondary: #65a9dd;
+  --warning: #e5b567;
+  --error: #e6877d;
+  --muted: #949c95;
   --disabled: #707970;
 
   .light {
-    --background: #FAF7ED;
+    --background: #faf7ed;
     --text: #202720;
-    --primary: #226E50;
+    --primary: #226e50;
     --secondary: #246493;
-    --warning: #895C16;
-    --error: #AB3931;
-    --muted: #646D65;
-    --disabled: #858D85;
+    --warning: #895c16;
+    --error: #ab3931;
+    --muted: #646d65;
+    --disabled: #858d85;
 
-    transition: color, background-color 0.5s;
+    transition:
+      color,
+      background-color 0.5s;
   }
 
   /*** STRUCTURE ***
@@ -29,7 +31,8 @@
   --max-content-width: 64rem;
 }
 
-:root, :root .light {
+:root,
+:root .light {
   --success: var(--primary);
   --info: var(--secondary);
 }

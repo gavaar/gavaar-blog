@@ -1,5 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { HabitUtils, NonZeroDateString } from '@app/entities/non-zero';
+
+import { HabitUtils, NonZeroDateString } from '../entities';
 
 @Injectable()
 export class SelectedDayState {
@@ -20,7 +21,7 @@ export class SelectedDayState {
     const newDate = new Date(
       selectedDate.getFullYear(),
       selectedDate.getMonth(),
-      selectedDate.getDate() + offset
+      selectedDate.getDate() + offset,
     );
 
     this.selectedDate.set(newDate);

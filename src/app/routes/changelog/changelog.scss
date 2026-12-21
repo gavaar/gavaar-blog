@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
 
-  h1, h2, h5 {
+  h1,
+  h2,
+  h5 {
     margin: 0;
   }
 }
@@ -19,7 +21,7 @@
   --gav-icon__color: var(--primary);
   align-self: center;
 
-  &::ng-deep .gav-icon__text{
+  &::ng-deep .gav-icon__text {
     font-size: 2rem;
   }
   &:hover::ng-deep {

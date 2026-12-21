@@ -1,10 +1,14 @@
 <gav-icon class="habit-card-goal__target" icon="target" />
 <span class="habit-card-goal__goal">{{ goal() ?? '- - -' }}</span>
-@if (open() && goal()) {
-  <gav-icon
-    class="habit-card-goal__check"
+@if (isOpen() && goal()) {
+  <button
+    type="button"
+    class="plain-button habit-card-goal__check"
+    aria-label="Goal reached"
+    [attr.aria-pressed]="value()"
     [class.checked]="value()"
-    icon="checkmark"
     (click)="value.set(!value())"
-  />
+  >
+    <gav-icon icon="checkmark" />
+  </button>
 }

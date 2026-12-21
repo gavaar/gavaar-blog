@@ -1,7 +1,28 @@
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, getDocs, query, orderBy, limit, getDoc, doc, deleteDoc, where, QueryConstraint, WhereFilterOp, setDoc, startAfter, Timestamp, OrderByDirection, writeBatch, getAggregate, AggregateSpec } from 'firebase/firestore/lite';
-import { firebaseConfig } from './firebase-config';
 import { getAuth } from 'firebase/auth';
+import {
+  AggregateSpec,
+  collection,
+  deleteDoc,
+  doc,
+  getAggregate,
+  getDoc,
+  getDocs,
+  getFirestore,
+  limit,
+  orderBy,
+  OrderByDirection,
+  query,
+  QueryConstraint,
+  setDoc,
+  startAfter,
+  Timestamp,
+  where,
+  WhereFilterOp,
+  writeBatch,
+} from 'firebase/firestore/lite';
+
+import { firebaseConfig } from './firebase.config';
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
@@ -16,10 +37,22 @@ type DataOptions = {
   aggregate?: AggregateSpec;
 };
 
-export async function readFbCollection<T>(collectionName: string, options?: DataOptions & { asMap: true }): Promise<{ [id: string]: T }>
-export async function readFbCollection<T>(collectionName: string, options?: DataOptions & { asMap?: false, aggregate?: null }): Promise<T[]>
-export async function readFbCollection<T>(collectionName: string, options?: DataOptions & { aggregate: AggregateSpec }): Promise<{ [id: string]: number }>
-export async function readFbCollection<T>(collectionName: string, options: DataOptions = {}): Promise<T[] | { [id: string]: T } | { [id: string]: number }> {
+export async function readFbCollection<T>(
+  collectionName: string,
+  options?: DataOptions & { asMap: true },
+): Promise<{ [id: string]: T }>;
+export async function readFbCollection<T>(
+  collectionName: string,
+  options?: DataOptions & { asMap?: false; aggregate?: null },
+): Promise<T[]>;
+export async function readFbCollection(
+  collectionName: string,
+  options: DataOptions & { aggregate: AggregateSpec },
+): Promise<{ [id: string]: number }>;
+export async function readFbCollection<T>(
+  collectionName: string,
+  options: DataOptions = {},
+): Promise<T[] | { [id: string]: T } | { [id: string]: number }> {
   const collectionRef = collection(db, collectionName);
   const constraints: QueryConstraint[] = [];
 
@@ -49,13 +82,16 @@ export async function readFbCollection<T>(collectionName: string, options: DataO
   }
 
   if (options.asMap) {
-    return snapshot.docs.reduce((acc, document) => {
-      acc[document.id] = { id: document.id, ...document.data() } as T;
-      return acc;
-    }, {} as { [id: string]: T });
+    return snapshot.docs.reduce(
+      (acc, document) => {
+        acc[document.id] = { id: document.id, ...document.data() } as T;
+        return acc;
+      },
+      {} as { [id: string]: T },
+    );
   }
 
-  return snapshot.docs.map(document => ({ id: document.id, ...document.data() } as T));
+  return snapshot.docs.map((document) => ({ id: document.id, ...document.data() }) as T);
 }
 
 export async function readFbDocument<T>(documentPath: string): Promise<T> {
@@ -78,7 +114,7 @@ export function generateDocId(collectionPath: string): string {
 export class FbBatch {
   private batch = writeBatch(db);
 
-  update<T>(path: string, partial: { [x: string]: any }): void {
+  update(path: string, partial: object): void {
     this.batch.set(doc(db, path), partial, { merge: true });
   }
 

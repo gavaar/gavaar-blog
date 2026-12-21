@@ -2,7 +2,7 @@ import { Directive, HostListener, input } from '@angular/core';
 
 @Directive({ selector: '[gavHoldClick]' })
 export class GavHoldClick {
-  gavHoldClick = input.required<{ click: Function; hold: Function }>();
+  gavHoldClick = input.required<{ click: () => void; hold: () => void }>();
 
   private timeoutRef?: ReturnType<typeof setTimeout>;
 

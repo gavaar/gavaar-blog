@@ -1,16 +1,26 @@
-import { ChangeDetectionStrategy, Component, computed, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { readFbCollection } from '@app/firebase';
-import { Changelog as Log } from '@app/entities/changelog';
+
 import { GavIcon, Icon } from '@lib/components';
-import { ViewsTracker } from '@app/clients/views-tracker';
-import { GavLoading } from "@app/components";
+
+import { ViewsTracker } from '@app/clients/views-tracker.service';
+import { GavLoading } from '@app/components';
+import { readFbCollection } from '@app/firebase';
+
+import { Changelog as Log } from './changelog.types';
 
 const FIRST_APP_VERSION = '0.0.1';
 
 @Component({
-  selector: 'changelog',
+  selector: 'gav-changelog',
   imports: [DatePipe, GavIcon, GavLoading],
   template: `
     <h1>Changelog</h1>
@@ -18,7 +28,9 @@ const FIRST_APP_VERSION = '0.0.1';
       @for (release of changelog(); track release.id) {
         <div>
           <div class="changelog__version">
-            <h2><strong>{{ release.id }}</strong></h2>
+            <h2>
+              <strong>{{ release.id }}</strong>
+            </h2>
             <small>{{ release.date.seconds * 1000 | date: 'yyyy-MM-dd HH:mm' }}</small>
           </div>
 
@@ -26,7 +38,7 @@ const FIRST_APP_VERSION = '0.0.1';
             <h5>Changes</h5>
             <ul>
               @for (change of release.changes; track change) {
-                <li>{{change}}.</li>
+                <li>{{ change }}.</li>
               }
             </ul>
           }
@@ -34,13 +46,15 @@ const FIRST_APP_VERSION = '0.0.1';
           @if (release.techChanges) {
             <details class="changelog__details">
               <summary class="changelog__details-summary">
-                <gav-icon class="changelog__details-icon" [icon]="Icon.BackArrow"/>
+                <gav-icon class="changelog__details-icon" [icon]="Icon.BackArrow" />
                 <h5 class="changelog__details-title">Tech Changes</h5>
               </summary>
 
               <ul>
                 @for (change of release.techChanges; track change) {
-                  <li><small>{{change}}.</small></li>
+                  <li>
+                    <small>{{ change }}.</small>
+                  </li>
                 }
               </ul>
             </details>
@@ -50,13 +64,14 @@ const FIRST_APP_VERSION = '0.0.1';
         <hr />
       }
     }
-    
-    @if (loading()) {
-      <gav-loading />
-    } @else if (!firstVersionLoaded()) {
-      <gav-icon class="changelog__load-more" [icon]="Icon.Rewind" text="Load more..." (click)="loadMore()" />
-    }
 
+    @if (isLoading()) {
+      <gav-loading />
+    } @else if (!isFirstVersionLoaded()) {
+      <button type="button" class="plain-button changelog__load-more" (click)="loadMore()">
+        <gav-icon [icon]="Icon.Rewind" text="Load more..." />
+      </button>
+    }
   `,
   styleUrl: './changelog.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,24 +79,34 @@ const FIRST_APP_VERSION = '0.0.1';
 export class Changelog implements OnInit {
   protected changelog = signal<Log[] | null>(null);
   protected Icon = Icon;
-  protected loading = signal(false);
-  protected firstVersionLoaded = computed<boolean>(() => this.latestVersionLoaded()?.id === FIRST_APP_VERSION);
+  protected isLoading = signal(false);
+  protected isFirstVersionLoaded = computed<boolean>(
+    () => this.latestVersionLoaded()?.id === FIRST_APP_VERSION,
+  );
   private latestVersionLoaded = computed<Log | undefined>(() => this.changelog()?.at(-1));
 
-  constructor(meta: Meta, viewService: ViewsTracker) {
-    viewService.increaseViews('pages', 'changelog');
-    meta.updateTag({ name: 'title', content: 'Changelog - Gavaar\'s random writings' });
-    meta.updateTag({ name: 'description', content: 'Gavaar\'s random writings changelog. Versions and changes.' });
+  constructor() {
+    const meta = inject(Meta);
+    inject(ViewsTracker).increaseViews('pages', 'changelog').catch(console.error);
+    meta.updateTag({ name: 'title', content: "Changelog - Gavaar's random writings" });
+    meta.updateTag({
+      name: 'description',
+      content: "Gavaar's random writings changelog. Versions and changes.",
+    });
   }
 
   ngOnInit(): void {
-    this.loadMore();
+    this.loadMore().catch(console.error);
   }
 
   protected async loadMore(): Promise<void> {
-    this.loading.set(true);
-    const changelog = await readFbCollection<Log>('changelog', { orderBy: 'date', limit: 12, startAfter: this.latestVersionLoaded()?.date });
+    this.isLoading.set(true);
+    const changelog = await readFbCollection<Log>('changelog', {
+      orderBy: 'date',
+      limit: 12,
+      startAfter: this.latestVersionLoaded()?.date,
+    });
     this.changelog.set((this.changelog() || []).concat(changelog));
-    this.loading.set(false);
+    this.isLoading.set(false);
   }
 }
