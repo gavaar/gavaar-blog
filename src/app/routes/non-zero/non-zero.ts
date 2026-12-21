@@ -1,12 +1,22 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+import { concatMap, fromEvent } from 'rxjs';
+
+import { GavLoading } from '@app/components';
+
+import { HabitClient } from './clients';
 import { DayTracker, HabitCard, HabitEditCard } from './components';
 import { GavRequireAuth } from './directives';
-import { SelectedDayState } from './state/selected-day.state';
-import { GavLoading } from "@app/components";
-import { fromEvent } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HabitUtils } from './entities';
-import { HabitClient } from './clients';
+import { SelectedDayState } from './state/selected-day.state';
 
 @Component({
   selector: 'gav-non-zero',
@@ -23,18 +33,20 @@ export class NonZero implements OnInit {
   protected habits = this.habitClient.habits.list;
   protected editing: { [habitId: string]: boolean } = {};
 
-
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
     fromEvent(document, 'visibilitychange')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.refreshHabits());
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        concatMap(() => this.refreshHabits()),
+      )
+      .subscribe();
   }
 
-  private refreshHabits(): void {
+  private async refreshHabits(): Promise<void> {
     if (this.selectedDayState.today !== HabitUtils.today()) {
-      this.habitClient.forceReinitialization();
+      await this.habitClient.forceReinitialization();
       this.selectedDayState.today = HabitUtils.today();
     }
   }

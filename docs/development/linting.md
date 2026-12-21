@@ -7,8 +7,9 @@ Run `bun install --frozen-lockfile` after pulling dependency changes.
 
 - `bun run check` checks the current contents of staged, unstaged and untracked
   files. ESLint checks touched TypeScript and HTML under `src/`. Prettier checks
-  supported files. Deleted paths are skipped. Angular checks the application and
-  its templates without emitting files, even on a clean working tree.
+  supported files. Deleted paths are skipped. The development build runs even
+  on a clean working tree and writes to `dist/check/` to keep Firebase's
+  `dist/browser/` deployment files intact.
 - `bun run check:full` runs project-wide lint and formatting checks, then builds
   the production bundle. The [CI workflow](../../.github/workflows/firebase-hosting-merge.yml)
   runs it on pull requests and pushes to `main`. Only the latter deploy to Firebase.

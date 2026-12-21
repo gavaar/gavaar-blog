@@ -30,7 +30,9 @@ Read only the guides relevant to the task. Revisit this list if the scope change
   [Colors](docs/design/colors.md).
 - When creating, moving or renaming source files or deciding what to share,
   read [File organization and naming](docs/development/naming.md).
-- When creating or modifying Angular components, directives or templates, read
+- For Angular work, use the `angular-developer` skill when available. Project
+  conventions take precedence. Both checks above include the required build.
+- For components, directives or templates, read the project's
   [Angular conventions](docs/development/angular.md).
 - When configuring the editor, applying automatic fixes or troubleshooting
   checks, read [Linting and formatting](docs/development/linting.md).

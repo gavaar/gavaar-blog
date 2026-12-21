@@ -1,7 +1,6 @@
 # Angular conventions
 
-Prefer `OnPush`, signal inputs and outputs, and signals for reactive component
-state. Use `computed` for values derived from that state.
+Prefer `OnPush` change detection.
 
 ## Component members
 

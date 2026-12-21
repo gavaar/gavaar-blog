@@ -1,5 +1,8 @@
 # Development workflow
 
+When setting up an agent or choosing a skill for a task, see
+[Recommended global skills](skills.md).
+
 ## Decisions and scope
 
 Check the relevant code and prior decisions first. Resolve low-risk details
