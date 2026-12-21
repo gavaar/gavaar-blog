@@ -27,6 +27,7 @@ small {
   }
   &.right {
     background-color: var(--secondary);
+    --gav-icon__color: var(--background);
   }
 
   @media screen and (max-width: 64rem) {

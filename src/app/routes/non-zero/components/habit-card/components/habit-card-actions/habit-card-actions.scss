@@ -22,7 +22,7 @@ gav-icon {
   border-radius: 2rem;
 
   &:hover {
-    box-shadow: 0 0 2px var(--gray);
+    box-shadow: 0 0 2px var(--muted);
 
     .habit-card-actions__settings {
       border-color: transparent;
@@ -42,7 +42,7 @@ gav-icon {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--disabled);
+    background-color: var(--muted);
     opacity: 0.25;
   }
 }
@@ -53,13 +53,13 @@ gav-icon {
 }
 
 .habit-card-actions__settings {
-  border-color: var(--disabled);
-  --gav-icon__color: #{var(--disabled)};
+  border-color: var(--muted);
+  --gav-icon__color: #{var(--muted)};
 }
 
 .habit-card-actions__edit {
-  border-color: var(--blue);
-  --gav-icon__color: #{var(--blue)};
+  border-color: var(--secondary);
+  --gav-icon__color: #{var(--secondary)};
 }
 
 .habit-card-actions__delete {
@@ -68,8 +68,8 @@ gav-icon {
 }
 
 .habit-card-actions__reset {
-  border-color: var(--gray);
-  --gav-icon__color: #{var(--gray)};
+  border-color: var(--muted);
+  --gav-icon__color: #{var(--muted)};
 }
 
 .habit-card-actions__save {

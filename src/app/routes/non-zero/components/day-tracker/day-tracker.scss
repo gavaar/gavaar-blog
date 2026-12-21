@@ -9,7 +9,8 @@
   transform: rotate(180deg);
 
   &[disabled] {
-    opacity: 0.2;
+    border-color: var(--disabled);
+    --gav-icon__color: var(--disabled);
     cursor: default;
   }
 }

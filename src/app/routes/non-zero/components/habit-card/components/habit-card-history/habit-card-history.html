@@ -27,7 +27,7 @@
 
   <span
     class="habit-card-history__day-box"
-    [style.background-color]="`var(--habit-card-color_${doneDayValue}, darkgray)`"
+    [style.background-color]="`var(--habit-card-color_${doneDayValue}, var(--empty-day))`"
     [class.today]="selectedDay.selectedTimestamp() == day">
   </span>
 </ng-template>

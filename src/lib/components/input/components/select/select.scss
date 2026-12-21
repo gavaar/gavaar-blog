@@ -1,13 +1,13 @@
 gav-input-select {
   cursor: pointer;
   height: 100%;
-  border-bottom: 1px solid var(--disabled);
+  border-bottom: 1px solid var(--muted);
   display: flex;
   justify-content: space-between;
 }
 
 .gav-input-select__caret {
-  --gav-icon__color: #{var(--disabled)};
+  --gav-icon__color: #{var(--muted)};
   --gav-icon__height: 1rem;
   transition: 0.25s;
 
@@ -28,7 +28,7 @@ gav-input-select {
   right: 0;
   padding: 0.5rem 1rem;
   background-color: var(--background);
-  border: 1px solid var(--disabled);
+  border: 1px solid var(--muted);
   border-radius: 1rem;
   flex-wrap: wrap;
   gap: 0.25rem;

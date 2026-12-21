@@ -2,15 +2,25 @@
 
 :host {
   display: contents;
-  --habit-card-color_-3: #BF4040;
-  --habit-card-color_-2: #D47070;
-  --habit-card-color_-1: #E8A0A0;
-  --habit-card-color_0: #FFFFFF;
-  --habit-card-color_1: #A0D4E8;
-  --habit-card-color_2: #70A2D4;
-  --habit-card-color_3: #4071BF;
-  --habit-card-color_3: #4071BF;
-  --habit-card-color_goal: #7140BF;
+  --habit-card-color_-3: #FA7469;
+  --habit-card-color_-2: #E7978D;
+  --habit-card-color_-1: #D8B5AF;
+  --habit-card-color_0: #BDC2BD;
+  --habit-card-color_1: #A8C6D9;
+  --habit-card-color_2: #72AEE0;
+  --habit-card-color_3: #4795F0;
+  --habit-card-color_goal: #BF98ED;
+}
+
+:host-context(.light) {
+  --habit-card-color_-3: #952F29;
+  --habit-card-color_-2: #A44940;
+  --habit-card-color_-1: #99645D;
+  --habit-card-color_0: #707070;
+  --habit-card-color_1: #536F84;
+  --habit-card-color_2: #296393;
+  --habit-card-color_3: #124D96;
+  --habit-card-color_goal: #7442A2;
 }
 
 .habit-card {
