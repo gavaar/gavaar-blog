@@ -3,13 +3,21 @@
 Use Bun with Node.js 24 available on PATH, matching the deployment workflow.
 Run `bun install --frozen-lockfile` after pulling dependency changes.
 
-Run `bun run lint:fix` before `bun run format` so Prettier formats the sorted
-imports. Review the diff, resolve remaining diagnostics and run `bun run check`.
-Use `bun run lint` or `bun run format:check` to isolate a failure.
+## Verification
 
-The [deployment workflow](../../.github/workflows/firebase-hosting-merge.yml)
-requires a clean check and production build. Run `bun run build` locally after
-changes to Angular bindings, templates or build configuration.
+- `bun run check` checks the current contents of staged, unstaged and untracked
+  files. ESLint checks touched TypeScript and HTML under `src/`. Prettier checks
+  supported files. Deleted paths are skipped. Angular checks the application and
+  its templates without emitting files, even on a clean working tree.
+- `bun run check:full` runs project-wide lint and formatting checks, then builds
+  the production bundle. The [CI workflow](../../.github/workflows/firebase-hosting-merge.yml)
+  runs it on pull requests and pushes to `main`. Only the latter deploy to Firebase.
+
+Neither command runs tests yet. See [Testing](testing.md) for the rollout.
+
+Use `bun run lint` or `bun run format:check` to isolate a failure. For intentional
+project-wide fixes, run `bun run lint:fix` before `bun run format` so Prettier
+formats the sorted imports. For focused edits, limit fixes to the affected files.
 
 ## Editor
 

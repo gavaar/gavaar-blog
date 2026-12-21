@@ -10,7 +10,8 @@
     "lint:fix": "bun run lint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "bun run lint && bun run format:check"
+    "check": "bun scripts/check-touched.mjs && ngc -p tsconfig.app.json --noEmit",
+    "check:full": "bun run lint && bun run format:check && bun run build"
   },
   "private": true,
   "dependencies": {

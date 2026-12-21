@@ -1,14 +1,29 @@
 # Project guidelines
 
-Implement only the requested behavior. Choose the simplest solution that meets
-the current requirements. Prefer native capabilities and existing dependencies.
+Keep complexity as low as the current requirements allow. Implement only
+requested behavior. Prefer native capabilities and existing dependencies.
+Get explicit approval before adding any dependency, including development tools.
 
-Run `bun run check` before reporting implementation work complete.
+Inspect Git status first. Preserve existing work and staging. Get explicit
+permission before staging, unstaging, committing, branching, pushing, rewriting
+history or discarding changes.
+
+Proceed directly on clear, routine tasks. Investigate relevant dependencies
+freely. Ask before consequential decisions or expanding implementation scope.
+Run Ousterhout reviews only when explicitly requested.
+
+Use TDD for behavior changes. Review your diff and run `bun run check` before
+reporting implementation complete. Run `bun run check:full` before opening a PR.
+Report verification gaps and unrelated findings separately.
 
 ## Documentation
 
 Read only the guides relevant to the task. Revisit this list if the scope changes.
 
+- For planning, scope decisions, approvals or verification beyond routine checks,
+  read [Development workflow](docs/development/workflow.md).
+- Before adding behavior, fixing bugs or refactoring, read
+  [Testing](docs/development/testing.md).
 - When creating or changing UI layout, spacing, sizing or typography, read
   [Styling](docs/design/styling.md).
 - When choosing colors, changing themes or checking contrast, read
