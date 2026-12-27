@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { ViewsTracker } from '@app/clients/views-tracker';
+
 import { GavRichText } from '@lib/components';
+
+import { ViewsTracker } from '@app/clients/views-tracker.service';
 
 const ABOUT_ME = `
 I'm a Web Developer that believes the best code is written by humans.
@@ -19,7 +21,7 @@ Personal projects are mainly built with Rust / Typescript.
 I like challenging myself and learning. Teaching is a way of learning and staying up to date.`;
 
 @Component({
-  selector: 'about',
+  selector: 'gav-about',
   imports: [GavRichText],
   template: `
     <h1>About me</h1>
@@ -30,8 +32,9 @@ I like challenging myself and learning. Teaching is a way of learning and stayin
 export class About {
   aboutMe = ABOUT_ME;
 
-  constructor(meta: Meta, viewService: ViewsTracker) {
-    viewService.increaseViews('pages', 'about');
+  constructor() {
+    const meta = inject(Meta);
+    inject(ViewsTracker).increaseViews('pages', 'about').catch(console.error);
     meta.updateTag({ name: 'title', content: 'Gavaar | About me' });
     meta.updateTag({ name: 'description', content: 'Gavaar | Who am I' });
   }

@@ -1,7 +1,7 @@
 <gav-icon class="habit-card-header__icon" [icon]="icon()" />
 <h4 class="habit-card-header__title">{{ title() }}</h4>
 <small class="habit-card-header__id">[{{ id() }}]</small>
-@if (open()) {
+@if (isOpen()) {
   <p
     [style.--anim__max-height]="'2rem'"
     class="habit-card-header__desc"
@@ -11,10 +11,6 @@
     {{ description() }}
   </p>
 }
-@if (showCaret()) {
-  <gav-icon
-    class="habit-card-header__arrow"
-    [class.open]="open()"
-    icon="caret"
-  />
+@if (shouldShowCaret()) {
+  <gav-icon class="habit-card-header__arrow" [class.open]="isOpen()" icon="caret" />
 }

@@ -16,10 +16,16 @@ gav-input {
   padding: 0.25rem 0;
   color: var(--text);
   background-color: transparent;
-  border-bottom: 1px solid var(--disabled);
+  border-bottom: 1px solid var(--muted);
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
 
   &[disabled] {
     color: var(--disabled);
+    border-color: var(--disabled);
     cursor: default;
   }
 }
@@ -29,7 +35,7 @@ gav-input {
   writing-mode: vertical-lr;
   direction: rtl;
   flex-grow: 1;
-  
+
   &::-moz-range-thumb {
     overflow: visible;
     position: relative;
@@ -42,7 +48,7 @@ gav-input {
   }
   &::-moz-range-track {
     border-radius: 0.25rem;
-    background-color: var(--disabled);
+    background-color: var(--muted);
   }
   &::-moz-range-progress {
     border-radius: 0.25rem;

@@ -1,6 +1,18 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, inject, input, output, signal, TemplateRef, viewChild, ViewEncapsulation } from '@angular/core';
-import { GavIcon } from "@lib/components";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  output,
+  signal,
+  TemplateRef,
+  ViewEncapsulation,
+} from '@angular/core';
+
+import { GavIcon } from '@lib/components';
 
 @Component({
   selector: 'gav-input-select',
@@ -9,31 +21,27 @@ import { GavIcon } from "@lib/components";
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   imports: [GavIcon, NgTemplateOutlet],
-  host: {
-    '(click)': 'open.set(!open())',
-  },
 })
 export class GavInputSelect {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  label = input.required<string>();
   value = input.required<string | null>();
-  options = input<{ key: string; value: string; }[]>([]);
+  options = input<{ key: string; value: string }[]>([]);
   template = input<TemplateRef<{ $implicit: string }>>();
-  selectOption = output<string>();
-  
-  private preview = inject(ElementRef);
-  protected popup = viewChild<ElementRef>('popup');
+  optionSelected = output<string>();
 
-  protected open = signal(false);
+  protected isOpen = signal(false);
 
   @HostListener('document:pointerdown', ['$event'])
   protected onOutsideClick(e: Event) {
-    if (!this.popup()?.nativeElement.contains(e.target) && !this.preview?.nativeElement.contains(e.target) && this.open()) {
+    if (this.isOpen() && e.target instanceof Node && !this.host.nativeElement.contains(e.target)) {
       e.preventDefault();
-      this.open.set(false);
+      this.isOpen.set(false);
     }
   }
 
   protected onSelectOption(key: string) {
-    this.open.set(false);
-    this.selectOption.emit(key);
+    this.isOpen.set(false);
+    this.optionSelected.emit(key);
   }
 }

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, model } from '@angular/core';
-import { GavInput } from "@lib/components";
-import { form, FormField, FormValueControl } from "@angular/forms/signals";
+import { form, FormField, FormValueControl } from '@angular/forms/signals';
+
+import { GavInput } from '@lib/components';
 
 @Component({
-  selector: 'habit-card-input',
+  selector: 'gav-habit-card-input',
   templateUrl: './habit-card-input.html',
   styleUrl: './habit-card-input.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

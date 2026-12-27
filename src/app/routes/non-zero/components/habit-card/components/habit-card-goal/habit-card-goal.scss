@@ -15,9 +15,9 @@
 
 .habit-card-goal__check {
   --gav-icon__height: 1rem;
-  --gav-icon__color: #{var(--disabled)};
-  
+  --gav-icon__color: #{var(--muted)};
+
   &.checked {
-    --gav-icon__color: #{var(--purple)};
+    --gav-icon__color: #{var(--habit-card-color_goal)};
   }
 }

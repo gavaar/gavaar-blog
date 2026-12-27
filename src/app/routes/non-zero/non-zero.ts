@@ -1,15 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit } from '@angular/core';
-import { HabitClient } from '@app/clients/non-zero/habit';
-import { DayTracker, HabitCard, HabitEditCard } from './components';
-import { SelectedDayState } from './state/selected-day.state';
-import { GavLoading } from "@app/components";
-import { GavRequireAuth } from '@app/directives';
-import { HabitUtils } from '@app/entities/non-zero';
-import { fromEvent, takeUntil } from 'rxjs';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { concatMap, fromEvent } from 'rxjs';
+
+import { GavLoading } from '@app/components';
+
+import { HabitClient } from './clients';
+import { DayTracker, HabitCard, HabitEditCard } from './components';
+import { GavRequireAuth } from './directives';
+import { HabitUtils } from './entities';
+import { SelectedDayState } from './state/selected-day.state';
+
 @Component({
-  selector: 'non-zero',
+  selector: 'gav-non-zero',
   templateUrl: './non-zero.html',
   styleUrl: './non-zero.scss',
   imports: [HabitCard, DayTracker, HabitEditCard, GavLoading, GavRequireAuth],
@@ -18,8 +28,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class NonZero implements OnInit {
   private habitClient = inject(HabitClient);
-  protected loading = computed(() => !this.habitClient.initialized());
-  protected selectedDayService = inject(SelectedDayState);
+  private selectedDayState = inject(SelectedDayState);
+  protected isLoading = computed(() => !this.habitClient.initialized());
   protected habits = this.habitClient.habits.list;
   protected editing: { [habitId: string]: boolean } = {};
 
@@ -27,14 +37,17 @@ export class NonZero implements OnInit {
 
   ngOnInit(): void {
     fromEvent(document, 'visibilitychange')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.refreshHabits());
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        concatMap(() => this.refreshHabits()),
+      )
+      .subscribe();
   }
 
-  private refreshHabits(): void {
-    if (this.selectedDayService.today !== HabitUtils.today()) {
-      this.habitClient.forceReinitialization();
-      this.selectedDayService.today = HabitUtils.today();
+  private async refreshHabits(): Promise<void> {
+    if (this.selectedDayState.today !== HabitUtils.today()) {
+      await this.habitClient.forceReinitialization();
+      this.selectedDayState.today = HabitUtils.today();
     }
   }
 }

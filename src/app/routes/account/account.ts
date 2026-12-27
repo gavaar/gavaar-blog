@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { AuthClient } from '@app/clients/auth';
+
+import { AuthClient } from '@app/clients/auth.client';
 
 @Component({
-  selector: 'account',
+  selector: 'gav-account',
   template: `
     @if (authService.user()) {
       <p>Logged in as: {{ authService.user()?.displayName }}</p>
@@ -12,14 +13,16 @@ import { AuthClient } from '@app/clients/auth';
       <button (click)="authService.login()">Login</button>
     }
   `,
-  styles: [`
-    :host {
-      display: flex;
-      flex-flow: column;
-      align-items: center;
-      row-gap: 0.5rem;
-    }  
-  `],
+  styles: [
+    `
+      :host {
+        display: flex;
+        flex-flow: column;
+        align-items: center;
+        row-gap: 0.5rem;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Account {

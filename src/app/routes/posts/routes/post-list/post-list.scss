@@ -20,11 +20,11 @@
 .post-list__list-item-link {
   cursor: pointer;
   display: flex;
-  column-gap: 0.5rem;  
-  
+  column-gap: 0.5rem;
+
   &:hover {
     .post-list__list-item-title {
-      text-decoration: underline; 
+      text-decoration: underline;
     }
   }
 }
@@ -33,7 +33,7 @@
   display: flex;
   flex-direction: column;
   row-gap: 0.5rem;
-  
+
   small {
     margin: 0;
   }
@@ -47,20 +47,20 @@
   object-fit: cover;
 }
 
-
 .post-list__list-item-del-button {
   cursor: pointer;
   margin-left: auto;
   border: 0;
   border-radius: 50%;
   background-color: var(--error);
-  color: var(--text);
+  color: var(--background);
   font-weight: 700;
   height: 3rem;
   aspect-ratio: 1 / 1;
 }
 
 .post-list__new-post {
+  color: inherit;
   cursor: pointer;
 }
 

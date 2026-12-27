@@ -1,31 +1,32 @@
 # GavEgoHeader
+
 Component
+
 ```typescript
-import { GavEgoHeader } from '@lib/ego-header';
+import { GavEgoHeader } from '@lib/components';
 ```
 
 Template
-```html
-<gav-ego-header
-  profileImgUrl="assets/me.jpg"
-  backgroundImgUrl="assets/default_background.png"
-  homeRoute="/home">
 
-  <button class="gav-ego-header-left">
+```html
+<gav-ego-header profileImgUrl="assets/me.jpg" backgroundImgUrl="assets/default_background.png">
+  <button class="gav-ego-header__left">
     I'm a button that will show on the left side of the header
   </button>
-  <button class="gav-ego-header-right">
+  <button class="gav-ego-header__right">
     I'm a button that will show on the right side of the header
   </button>
-
 </gav-ego-header>
 ```
 
 ## Inputs
+
 **profileImgUrl**: the profile image for the header (the one in the middle).
-  - does not default to anything. it is **required**.
+
+- does not default to anything. it is **required**.
 
 **backgroundImgUrl**: the backgroundUrl for the header.
-  - does not default to anything. it is **required**.
 
-**homeRoute**: the route to which clicking the image will route to. Default: `/`.
+- does not default to anything. it is **required**.
+
+Clicking the portrait navigates to `/`.

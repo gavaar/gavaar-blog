@@ -1,10 +1,15 @@
-import { Route } from '@angular/router';
-import { Memory, memory } from '@app/state';
-import { PostClient, POST_CATEGORY } from '@app/clients/post';
-import { Icon, GavNavItemInput } from '@lib/components';
 import { computed } from '@angular/core';
+import { Route } from '@angular/router';
+
+import { GavNavItemInput, Icon } from '@lib/components';
+
+import { Memory, memory } from '@app/state';
+
+import { POST_CATEGORY, PostClient } from './posts/clients/post.client';
 
 export type RouteConfig = Route & GavNavItemInput & { description?: string };
+
+type PageRoute = RouteConfig & { path: string };
 
 export const HOME_DATA: RouteConfig = {
   title: 'Home',
@@ -12,10 +17,10 @@ export const HOME_DATA: RouteConfig = {
   bg: 'default_bg.jpg',
   portrait: 'default_portrait.jpg',
   path: '',
-  loadComponent: () => import('./home/home').then(c => c.Home),
+  loadComponent: () => import('./home/home').then((c) => c.Home),
 };
 
-export const BLOG_DATA: RouteConfig[] = [
+export const BLOG_DATA: PageRoute[] = [
   {
     title: 'Development',
     description: 'Some thoughts about software development. I could be dead wrong so.. yolo.',
@@ -29,7 +34,7 @@ export const BLOG_DATA: RouteConfig[] = [
       },
       PostClient,
     ],
-    loadChildren: () => import('./posts/posts.routes').then(c => c.POST_ROUTES),
+    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
   },
   // {
   //   title: 'Selfcare',
@@ -48,14 +53,15 @@ export const BLOG_DATA: RouteConfig[] = [
   // },
 ];
 
-export const EXTERNAL_DATA: RouteConfig[] = [
+export const EXTERNAL_DATA: PageRoute[] = [
   {
     title: 'Enkrateia',
-    description: 'State of power over something, usually a state of self-control and self-mastery where one holds power over one\'s own passions and instincts.',
+    description:
+      "State of power over something, usually a state of self-control and self-mastery where one holds power over one's own passions and instincts.",
     path: 'enk',
     portrait: 'category/enkrateia/portrait.jpg',
     bg: 'category/enkrateia/bg.jpg',
-    loadChildren: () => import('./posts/posts.routes').then(c => c.POST_ROUTES),
+    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
     providers: [
       {
         provide: POST_CATEGORY,
@@ -69,7 +75,7 @@ export const EXTERNAL_DATA: RouteConfig[] = [
     path: 'poe',
     portrait: 'category/poetry/portrait.jpg',
     bg: 'category/poetry/bg.jpg',
-    loadChildren: () => import('./posts/posts.routes').then(c => c.POST_ROUTES),
+    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
     providers: [
       {
         provide: POST_CATEGORY,
@@ -83,10 +89,10 @@ export const EXTERNAL_DATA: RouteConfig[] = [
 export const FOOTER_DATA: RouteConfig[] = [
   {
     title: 'Account',
-    path:'acc',
+    path: 'acc',
     icon: Icon.Account,
     bg: 'category/account/bg.jpg',
-    loadComponent: () => import('./account/account').then(c => c.Account),
+    loadComponent: () => import('./account/account').then((c) => c.Account),
   },
   {
     title: memory.watch(Memory.Config)().theme ? 'Psychopath' : 'Dark',
@@ -104,29 +110,29 @@ export const FOOTER_DATA: RouteConfig[] = [
     path: 'cl',
     icon: Icon.Rewind,
     bg: 'category/changelog/bg.jpg',
-    loadComponent: () => import('./changelog/changelog').then(c => c.Changelog),
+    loadComponent: () => import('./changelog/changelog').then((c) => c.Changelog),
   },
   {
     title: 'About',
     path: 'about',
     bg: 'category/about/bg.jpg',
     portrait: 'category/about/portrait.jpg',
-    loadComponent: () => import('./about/about').then(c => c.About),
+    loadComponent: () => import('./about/about').then((c) => c.About),
   },
 ];
 
-export const TOOLS_DATA: RouteConfig[] = [
+export const TOOLS_DATA: PageRoute[] = [
   {
     title: 'Non Zero Days',
     path: 'non-zero',
     description: 'Tools created to help pursue any custom lifestyle',
     bg: 'tools/bg.jpg',
     portrait: 'tools/non-zero/portrait.jpg',
-    loadComponent: () => import('./non-zero/non-zero').then(c => c.NonZero),
+    loadComponent: () => import('./non-zero/non-zero').then((c) => c.NonZero),
   },
 ];
 
-export const HIDDEN_DATA: RouteConfig[] = [
+export const HIDDEN_DATA: PageRoute[] = [
   {
     title: 'Random',
     path: 'rand',
@@ -143,13 +149,14 @@ export const HIDDEN_DATA: RouteConfig[] = [
     ],
     loadChildren: () => {
       memory.patch(Memory.HiddenRoutes, { rand: true });
-      return import('./posts/posts.routes').then(c => c.POST_ROUTES);
+      return import('./posts/posts.routes').then((c) => c.POST_ROUTES);
     },
   },
   {
     title: 'Cooking',
     path: 'cook',
-    description: 'I suck at cooking. So I put the few things I learned to make decent in here. Hidden because they are probably bad still',
+    description:
+      'I suck at cooking. So I put the few things I learned to make decent in here. Hidden because they are probably bad still',
     bg: 'category/cook/bg.jpg',
     portrait: 'category/cook/portrait.jpg',
     hide: computed(() => !memory.watch(Memory.HiddenRoutes)().cook),
@@ -162,7 +169,7 @@ export const HIDDEN_DATA: RouteConfig[] = [
     ],
     loadChildren: () => {
       memory.patch(Memory.HiddenRoutes, { cook: true });
-      return import('./posts/posts.routes').then(c => c.POST_ROUTES);
+      return import('./posts/posts.routes').then((c) => c.POST_ROUTES);
     },
-  }
+  },
 ];

@@ -1,8 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, effect } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { GavNavCategory, GavNavItem, GavNavUncategorized, GavSidenav, Icon } from '@lib/components';
+
 import { GavHeader } from './components';
-import { GavSidenav, GavNavCategory, GavNavItem, GavNavUncategorized, Icon } from '@lib/components';
-import { BLOG_DATA, EXTERNAL_DATA, FOOTER_DATA, HIDDEN_DATA, HOME_DATA, TOOLS_DATA } from './routes/routes.config';
+import {
+  BLOG_DATA,
+  EXTERNAL_DATA,
+  FOOTER_DATA,
+  HIDDEN_DATA,
+  HOME_DATA,
+  TOOLS_DATA,
+} from './routes/routes.config';
 import { Memory, memory } from './state';
 
 const SIDENAV_CONFIG = [
@@ -12,25 +21,25 @@ const SIDENAV_CONFIG = [
   new GavNavCategory({
     title: 'Tools',
     icon: Icon.Tools,
-    items: TOOLS_DATA.map(data => new GavNavItem(data)),
+    items: TOOLS_DATA.map((data) => new GavNavItem(data)),
   }),
   new GavNavCategory({
     title: 'Posts',
     icon: Icon.Write,
-    items: BLOG_DATA.map(data => new GavNavItem(data)),
+    items: BLOG_DATA.map((data) => new GavNavItem(data)),
   }),
   new GavNavCategory({
     title: 'External',
     icon: Icon.External,
-    items: EXTERNAL_DATA.map(data => new GavNavItem(data)),
+    items: EXTERNAL_DATA.map((data) => new GavNavItem(data)),
   }),
   new GavNavCategory({
     title: 'Hidden',
     icon: Icon.Ninja,
-    items: HIDDEN_DATA.map(data => new GavNavItem(data)),
+    items: HIDDEN_DATA.map((data) => new GavNavItem(data)),
   }),
   new GavNavUncategorized({
-    items: FOOTER_DATA.map(data => new GavNavItem(data)),
+    items: FOOTER_DATA.map((data) => new GavNavItem(data)),
   }),
 ];
 
@@ -39,12 +48,9 @@ const SIDENAV_CONFIG = [
   imports: [RouterOutlet, GavHeader, GavSidenav],
   template: `
     <gav-header />
-    
+
     <main>
-      <gav-sidenav
-        [config]="sidenavConfig"
-        [open]="navOpen()"
-        (itemTouched)="closeNav()"/>
+      <gav-sidenav [config]="sidenavConfig" [isOpen]="navOpen()" (itemTouched)="closeNav()" />
 
       <div>
         <router-outlet />

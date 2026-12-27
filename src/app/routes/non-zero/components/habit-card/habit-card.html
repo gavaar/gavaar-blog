@@ -2,17 +2,22 @@
 
 <div
   class="habit-card"
-  [class.disabled]="disableCard()"
-  [style.--habit-card-selection]="`var(--habit-card-color_${selectedEffort}, var(--disabled))`"
+  [class.disabled]="isDisabled()"
+  [style.--habit-card-selection]="`var(--habit-card-color_${selectedEffort}, var(--muted))`"
 >
-  <habit-card-header
+  <gav-habit-card-header
     class="habit-card__header"
     [icon]="habit().icon"
     [title]="habit().title"
     [id]="habit().id"
     [description]="habit().description"
-    [open]="open()"
-    [showCaret]="selectedTask()?.effort != null"
+    [isOpen]="isOpen()"
+    [shouldShowCaret]="hasEffort()"
+    [attr.role]="hasEffort() ? 'button' : null"
+    [attr.tabindex]="hasEffort() ? 0 : null"
+    [attr.aria-expanded]="hasEffort() ? isOpen() : null"
+    (keydown.enter)="toggleMinimize()"
+    (keydown.space)="$event.preventDefault(); toggleMinimize()"
     (click)="toggleMinimize()"
   />
 
@@ -21,7 +26,7 @@
       {{ selectedEffort === '' ? '-' : selectedEffort }}
     </div>
 
-    @if (open()) {
+    @if (isOpen()) {
       <gav-input
         [style.--anim__max-height]="'10rem'"
         animate.enter="slide-y__grow"
@@ -32,32 +37,29 @@
     }
   </div>
 
-  <habit-card-goal
+  <gav-habit-card-goal
     [formField]="cardValuesForm.goal"
     [goal]="habit().currentGoal?.title"
-    [open]="open()"
+    [isOpen]="isOpen()"
   />
 
-  <habit-card-history 
-    [open]="open()"
-    [latestTasks]="habit().latestTasks || {}"
-  />
-  @if (open()) {
-    <habit-card-input
+  <gav-habit-card-history [isOpen]="isOpen()" [latestTasks]="habit().latestTasks || {}" />
+  @if (isOpen()) {
+    <gav-habit-card-input
       [style.--anim__max-height]="'3rem'"
       animate.enter="slide-y__grow"
       animate.leave="slide-y__shrink"
       [formField]="cardValuesForm.context"
-      />
-      
-    <habit-card-actions
+    />
+
+    <gav-habit-card-actions
       animate.enter="slide-y__grow"
       animate.leave="slide-y__shrink"
       [style.--anim__max-height]="'1.5rem'"
-      (onDelete)="deleteHabit()"
-      (onEdit)="editHabit.emit()"
-      (onReset)="resetForm()"
-      (onSave)="patchHabit()"
+      (deleteRequested)="deleteHabit()"
+      (editRequested)="editRequested.emit()"
+      (resetRequested)="resetForm()"
+      (saveRequested)="patchHabit()"
     />
   }
 </div>

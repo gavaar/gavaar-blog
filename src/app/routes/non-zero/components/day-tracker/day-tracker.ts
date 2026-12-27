@@ -1,11 +1,26 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { GavIcon } from "@lib/components";
+
+import { GavIcon } from '@lib/components';
+
 import { SelectedDayState } from '../../state/selected-day.state';
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Spet','Oct','Nov','Dec'];
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Spet',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 @Component({
-  selector: 'day-tracker',
+  selector: 'gav-day-tracker',
   templateUrl: 'day-tracker.html',
   styleUrl: 'day-tracker.scss',
   imports: [GavIcon],

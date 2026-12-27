@@ -1,27 +1,45 @@
 <div class="habit-card-actions__settings-list">
-  <gav-icon class="habit-card-actions__settings" icon="external" />
+  <button
+    type="button"
+    class="plain-button habit-card-actions__settings"
+    aria-label="Habit actions"
+  >
+    <gav-icon icon="external" />
+  </button>
 
   <div class="habit-card-actions__settings-options">
-    <gav-icon
-      class="habit-card-actions__edit"
-      icon="pencil"
-      (click)="onEdit.emit()"
-    />
-    <gav-icon
-      class="habit-card-actions__delete"
-      icon="bin"
-      (click)="onDelete.emit()"
-    />
+    <button
+      type="button"
+      class="plain-button habit-card-actions__edit"
+      aria-label="Edit habit"
+      (click)="editRequested.emit()"
+    >
+      <gav-icon icon="pencil" />
+    </button>
+    <button
+      type="button"
+      class="plain-button habit-card-actions__delete"
+      aria-label="Delete habit"
+      (click)="deleteRequested.emit()"
+    >
+      <gav-icon icon="bin" />
+    </button>
   </div>
 </div>
 
-<gav-icon
-  class="habit-card-actions__reset"
-  icon="rewind"
-  (click)="onReset.emit()"
-/>
-<gav-icon
-  class="habit-card-actions__save"
-  icon="save"
-  (click)="onSave.emit()"
-/>
+<button
+  type="button"
+  class="plain-button habit-card-actions__reset"
+  aria-label="Reset habit"
+  (click)="resetRequested.emit()"
+>
+  <gav-icon icon="rewind" />
+</button>
+<button
+  type="button"
+  class="plain-button habit-card-actions__save"
+  aria-label="Save habit"
+  (click)="saveRequested.emit()"
+>
+  <gav-icon icon="save" />
+</button>

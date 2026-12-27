@@ -5,7 +5,7 @@
 
 main {
   display: grid;
-  grid-template-areas: "nav content";
+  grid-template-areas: 'nav content';
   grid-template-columns: auto 1fr;
   column-gap: 2.5rem;
   align-self: center;
@@ -44,7 +44,7 @@ gav-sidenav {
     height: 100dvh;
     transform: translateX(-80dvw);
     transition: transform 0.5s;
-    
+
     &.open {
       transform: translateX(0);
       transition: transform 0.5s;

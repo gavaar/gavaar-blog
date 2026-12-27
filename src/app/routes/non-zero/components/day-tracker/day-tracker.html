@@ -1,13 +1,22 @@
-<button class="round-button" (click)="selectedDayService.moveSelectedDate(-1)">
+<button
+  aria-label="Previous day"
+  class="round-button"
+  (click)="selectedDayService.moveSelectedDate(-1)"
+>
   <gav-icon icon="back-arrow" />
 </button>
-<span class="day-tracker__date"
-  (click)="selectedDayService.setToday()">
-  {{ presentationDate() }}
-</span>
 <button
+  type="button"
+  class="plain-button day-tracker__date"
+  (click)="selectedDayService.setToday()"
+>
+  {{ presentationDate() }}
+</button>
+<button
+  aria-label="Next day"
   class="day-tracker__next round-button"
   [disabled]="selectedDayService.selectedTimestamp() === selectedDayService.today"
-  (click)="selectedDayService.moveSelectedDate(1)">
+  (click)="selectedDayService.moveSelectedDate(1)"
+>
   <gav-icon icon="back-arrow" />
 </button>

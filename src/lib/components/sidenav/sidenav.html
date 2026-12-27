@@ -1,0 +1,57 @@
+@for (category of config(); track category; let lastCategory = $last) {
+  @if (!category.hide()) {
+    @if (category.icon && category.title) {
+      <hr class="gav-sidenav__category-divider" />
+
+      <button
+        type="button"
+        [attr.aria-label]="category.title"
+        [attr.aria-expanded]="category.open()"
+        class="plain-button gav-sidenav__category-title"
+        [class.open]="category.items().length"
+        (click)="category.click()"
+      >
+        <gav-icon [icon]="category.icon" />
+        <span class="gav-sidenav__hideable-text">{{ category.title }}</span>
+      </button>
+    }
+
+    @for (item of category.items(); track item.title; let firstItem = $first) {
+      @if (!item.hide?.()) {
+        <button
+          type="button"
+          [attr.aria-label]="item.title"
+          @enterLeave
+          class="plain-button gav-sidenav__item"
+          routerLinkActive="active"
+          [class.bottom]="lastCategory && firstItem"
+          [routerLink]="item.path"
+          [routerLinkActiveOptions]="{ exact: !item.path }"
+          [style.--gav-sidenav__item-bg]="item.bg ? 'url(assets/images/' + item.bg + ')' : 'unset'"
+          (click)="item.click()"
+          (touchend)="itemTouched.emit()"
+        >
+          <span
+            class="gav-sidenav__item-background"
+            [style.--gav-sidenav__item-bg]="'url(assets/images/' + item.bg + ')'"
+          ></span>
+
+          @if (item.portrait) {
+            <img alt="" class="gav-sidenav__portrait" [src]="'assets/images/' + item.portrait" />
+          } @else if (item.icon) {
+            <gav-icon class="gav-sidenav__portrait icon" [icon]="item.icon" />
+          }
+
+          <span class="gav-sidenav__hideable-text">{{ item.title }}</span>
+        </button>
+      }
+    }
+  }
+}
+
+<button
+  type="button"
+  aria-label="Close navigation"
+  class="plain-button gav-sidenav__backdrop"
+  (click)="itemTouched.emit()"
+></button>

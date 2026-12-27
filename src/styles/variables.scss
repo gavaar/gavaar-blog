@@ -1,39 +1,26 @@
 :root {
-  // Original
-  // --background: #030604;
-  // --text: #FFF9D9;
-  // --primary: #008000;
-  // --secondary: #00BFFF;
-  // --error: #FF4500;
-  // --disabled: #414141;
+  --background: #121512;
+  --text: #eaede7;
+  --primary: #65b891;
+  --secondary: #65a9dd;
+  --warning: #e5b567;
+  --error: #e6877d;
+  --muted: #949c95;
+  --disabled: #707970;
 
-  // Gemini
-  // --background: #222222;
-  // --text: #F8F8F8;
-  // --primary: #5C8E7F;
-  // --secondary: #4A7C9B;
-  // --error: #A34C4C;
-  // --disabled: #A3A3A3;
-
-  --background: #111111;
-  --text: #F8F8F8;
-  --primary: #4E9A7B;
-  --secondary: #3C81B7;
-  --error: #A55B5B;
-  --disabled: #7B7B7B;
-  --bright-red: #FF4500;
-  --purple: #A270D4;
-  --blue: #3CB7B1;
-  --gray: #cbcbcb;
-  
   .light {
-    --background: #FFF9D9;
-    --text: #060D08;
-    --secondary: #800080;
-    --error: #8B0000;
-    --disabled: #a3a3a3;
+    --background: #faf7ed;
+    --text: #202720;
+    --primary: #226e50;
+    --secondary: #246493;
+    --warning: #895c16;
+    --error: #ab3931;
+    --muted: #646d65;
+    --disabled: #858d85;
 
-    transition: color, background-color 0.5s;
+    transition:
+      color,
+      background-color 0.5s;
   }
 
   /*** STRUCTURE ***
@@ -42,4 +29,10 @@
   ***/
   --text-margin-left: 1rem;
   --max-content-width: 64rem;
+}
+
+:root,
+:root .light {
+  --success: var(--primary);
+  --info: var(--secondary);
 }

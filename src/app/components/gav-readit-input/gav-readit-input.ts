@@ -12,7 +12,7 @@ type InputType = 'text' | 'number' | 'textarea' | 'img' | 'datetime';
 })
 export class GavReaditInput<T = string | number | Date> {
   label = input('');
-  editMode = input(false);
+  isEditing = input(false);
   type = input<InputType>('text');
   prefix = input('');
   value = model.required<T>();
@@ -33,7 +33,8 @@ export class GavReaditInput<T = string | number | Date> {
   });
 
   protected onTextWrite(e: Event) {
-    let { value } = e.target! as unknown as { value: string };
+    if (!(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) return;
+    let { value } = e.target;
     if (this.type() === 'datetime') {
       value += ':00';
     }

@@ -1,31 +1,32 @@
-
-<span class="gav-input-select__preview-value">
-  <ng-container
-    [ngTemplateOutlet]="templateOrTextValue"
-    [ngTemplateOutletContext]="{ $implicit: value() }"
-  />
-</span>
-<gav-icon
-  [class.open]="open()"
-  class="gav-input-select__caret"
-  icon="caret"
-/>
-
-<div
-  #popup
-  class="gav-input-select__options"
-  [class.open]="open()"
+<button
+  type="button"
+  class="plain-button gav-input-select__trigger"
+  [attr.aria-label]="label()"
+  [attr.aria-expanded]="isOpen()"
+  (click)="isOpen.set(!isOpen())"
 >
+  <span class="gav-input-select__preview-value">
+    <ng-container
+      [ngTemplateOutlet]="templateOrTextValue"
+      [ngTemplateOutletContext]="{ $implicit: value() }"
+    />
+  </span>
+  <gav-icon [class.open]="isOpen()" class="gav-input-select__caret" icon="caret" />
+</button>
+<div class="gav-input-select__options" [class.open]="isOpen()">
   @for (option of options(); track option.key) {
-    <span 
+    <button
+      type="button"
+      class="plain-button"
+      [attr.aria-label]="option.value"
       [class.selected]="option.key === value()"
-      (click)="onSelectOption(option.key); $event.stopPropagation()"
+      (click)="onSelectOption(option.key)"
     >
       <ng-container
         [ngTemplateOutlet]="templateOrTextValue"
         [ngTemplateOutletContext]="{ $implicit: option.value }"
       />
-    </span>
+    </button>
   }
 </div>
 
