@@ -11,6 +11,24 @@ export type RouteConfig = Route & GavNavItemInput & { description?: string };
 
 type PageRoute = RouteConfig & { path: string };
 
+type PostCategory = Pick<
+  PageRoute,
+  'path' | 'title' | 'description' | 'bg' | 'portrait' | 'hide'
+> & {
+  onLoad?: () => void;
+};
+
+function postCategory({ onLoad, ...category }: PostCategory): PageRoute {
+  return {
+    ...category,
+    providers: [{ provide: POST_CATEGORY, useValue: category.path }, PostClient],
+    loadChildren: () => {
+      onLoad?.();
+      return import('./posts/posts.routes').then((c) => c.POST_ROUTES);
+    },
+  };
+}
+
 export const HOME_DATA: RouteConfig = {
   title: 'Home',
   icon: Icon.Home,
@@ -21,69 +39,37 @@ export const HOME_DATA: RouteConfig = {
 };
 
 export const BLOG_DATA: PageRoute[] = [
-  {
+  postCategory({
     title: 'Development',
     description: 'Some thoughts about software development. I could be dead wrong so.. yolo.',
     bg: 'category/development/bg.jpg',
     portrait: 'category/development/portrait.jpg',
     path: 'dev',
-    providers: [
-      {
-        provide: POST_CATEGORY,
-        useValue: 'dev',
-      },
-      PostClient,
-    ],
-    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
-  },
-  // {
+  }),
+  // postCategory({
   //   title: 'Selfcare',
   //   description: 'Selfcare notes (empty for now, W.I.P.)',
   //   bg: 'category/selfcare/bg.jpg',
   //   portrait: 'category/selfcare/portrait.jpg',
   //   path: 'sel',
-  //   providers: [
-  //     {
-  //       provide: POST_CATEGORY,
-  //       useValue: 'sel',
-  //     },
-  //     PostClient,
-  //   ],
-  //   loadChildren: () => import('./posts/posts.routes').then(c => c.POST_ROUTES),
-  // },
+  // }),
 ];
 
 export const EXTERNAL_DATA: PageRoute[] = [
-  {
+  postCategory({
     title: 'Enkrateia',
     description:
       "State of power over something, usually a state of self-control and self-mastery where one holds power over one's own passions and instincts.",
     path: 'enk',
     portrait: 'category/enkrateia/portrait.jpg',
     bg: 'category/enkrateia/bg.jpg',
-    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
-    providers: [
-      {
-        provide: POST_CATEGORY,
-        useValue: 'enk',
-      },
-      PostClient,
-    ],
-  },
-  {
+  }),
+  postCategory({
     title: 'Poetry',
     path: 'poe',
     portrait: 'category/poetry/portrait.jpg',
     bg: 'category/poetry/bg.jpg',
-    loadChildren: () => import('./posts/posts.routes').then((c) => c.POST_ROUTES),
-    providers: [
-      {
-        provide: POST_CATEGORY,
-        useValue: 'poe',
-      },
-      PostClient,
-    ],
-  },
+  }),
 ];
 
 export const FOOTER_DATA: RouteConfig[] = [
@@ -133,26 +119,16 @@ export const TOOLS_DATA: PageRoute[] = [
 ];
 
 export const HIDDEN_DATA: PageRoute[] = [
-  {
+  postCategory({
     title: 'Random',
     path: 'rand',
     description: 'These are notes that I would like to share, but not be indexed in the homepage',
     bg: 'category/rand/bg.jpg',
     portrait: 'category/rand/portrait.jpg',
     hide: computed(() => !memory.watch(Memory.HiddenRoutes)().rand),
-    providers: [
-      {
-        provide: POST_CATEGORY,
-        useValue: 'rand',
-      },
-      PostClient,
-    ],
-    loadChildren: () => {
-      memory.patch(Memory.HiddenRoutes, { rand: true });
-      return import('./posts/posts.routes').then((c) => c.POST_ROUTES);
-    },
-  },
-  {
+    onLoad: () => memory.patch(Memory.HiddenRoutes, { rand: true }),
+  }),
+  postCategory({
     title: 'Cooking',
     path: 'cook',
     description:
@@ -160,16 +136,6 @@ export const HIDDEN_DATA: PageRoute[] = [
     bg: 'category/cook/bg.jpg',
     portrait: 'category/cook/portrait.jpg',
     hide: computed(() => !memory.watch(Memory.HiddenRoutes)().cook),
-    providers: [
-      {
-        provide: POST_CATEGORY,
-        useValue: 'cook',
-      },
-      PostClient,
-    ],
-    loadChildren: () => {
-      memory.patch(Memory.HiddenRoutes, { cook: true });
-      return import('./posts/posts.routes').then((c) => c.POST_ROUTES);
-    },
-  },
+    onLoad: () => memory.patch(Memory.HiddenRoutes, { cook: true }),
+  }),
 ];

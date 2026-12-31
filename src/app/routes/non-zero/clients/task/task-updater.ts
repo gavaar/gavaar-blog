@@ -2,15 +2,18 @@ import { FbBatch, generateDocId } from '@app/firebase';
 
 import { Habit, HabitUtils, NonZeroDateString, Task } from '../../entities';
 
-export class TaskUpdater {
-  batch = new FbBatch();
-  habit: Habit;
-  task: Task;
-  taskDate: NonZeroDateString;
+export interface SaveTaskOptions {
+  completeGoal?: boolean;
+}
 
-  private baseUri: string;
-  private taskUri: string;
-  private today = HabitUtils.today();
+export class TaskUpdater {
+  private readonly batch = new FbBatch();
+  private readonly habit: Habit;
+  private readonly task: Task;
+  private readonly taskDate: NonZeroDateString;
+  private readonly baseUri: string;
+  private readonly taskUri: string;
+  private readonly today = HabitUtils.today();
 
   constructor(habit: Habit, task: Task, userId: string) {
     this.habit = { ...habit };
@@ -20,7 +23,22 @@ export class TaskUpdater {
     this.taskUri = `${this.baseUri}/task/${this.taskDate}`;
   }
 
-  updateTaskMemory(): this {
+  /** Preparation errors throw synchronously. The promise resolves only after the batch commits. */
+  save({ completeGoal }: SaveTaskOptions): Promise<{ habit: Habit; taskDate: NonZeroDateString }> {
+    this.updateTaskMemory();
+    this.updateStreak();
+    this.batch.update(this.taskUri, this.task);
+    if (completeGoal) this.completeGoal();
+
+    return this.commit();
+  }
+
+  private async commit() {
+    await this.batch.commit();
+    return { habit: this.habit, taskDate: this.taskDate };
+  }
+
+  private updateTaskMemory(): void {
     const filteredTasks = this.filterOutdatedTasks();
 
     const outdatedTaskEffort = Math.max(filteredTasks[this.taskDate]?.effort || 0, 0);
@@ -32,20 +50,16 @@ export class TaskUpdater {
     filteredTasks[this.taskDate] = { effort, message };
     this.batch.update(this.baseUri, { latestTasks: filteredTasks });
     this.habit.latestTasks = filteredTasks;
-
-    return this;
   }
 
-  updateStreak(): this {
-    if (!this.taskIsToday()) return this;
+  private updateStreak(): void {
+    if (!this.taskIsToday()) return;
 
     const yesterday = HabitUtils.dateToNonZero(HabitUtils.xDaysAgo(1));
     const yesterdayStreak = this.habit.latestTasks[yesterday]?.streak || 0;
     const todayEffort = this.habit.latestTasks[this.today]?.effort;
 
-    if (todayEffort < 0) {
-      return this;
-    }
+    if (todayEffort < 0) return;
 
     let streak = 0;
     if (todayEffort > 0) {
@@ -56,17 +70,10 @@ export class TaskUpdater {
     }
     this.batch.update(this.baseUri, { latestTasks: { [this.today]: { streak } } });
     this.habit.latestTasks[this.today].streak = streak;
-
-    return this;
   }
 
-  appendTask(): this {
-    this.batch.update(this.taskUri, this.task);
-    return this;
-  }
-
-  completeGoal(): this {
-    if (!this.habit.currentGoal || !this.taskIsToday()) return this;
+  private completeGoal(): void {
+    if (!this.habit.currentGoal || !this.taskIsToday()) return;
 
     const goalUrl = `${this.baseUri}/goal`;
     const goalId = generateDocId(goalUrl);
@@ -76,8 +83,6 @@ export class TaskUpdater {
     this.batch.update(`${goalUrl}/${goalId}`, { goal: title, start: started, end: this.today });
     this.batch.update(this.baseUri, { currentGoal: null });
     delete this.habit.currentGoal;
-
-    return this;
   }
 
   private taskIsToday(): boolean {
