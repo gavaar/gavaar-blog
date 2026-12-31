@@ -15,7 +15,7 @@ import {
   GavRichTextUL,
 } from './comp';
 import { Parser } from './parser/parser.service';
-import { CompType, ParsedComponent } from './rich-text.types';
+import { CompType } from './rich-text.types';
 
 @Component({
   selector: 'gav-rich-text',
@@ -31,28 +31,8 @@ export class GavRichText {
   content = input.required<string>();
   isRoot = input(true);
 
-  protected parsedText = computed<ParsedComponent[]>(() => {
-    const parser = this.parser.initText(this.content());
-
-    // block elements
-    parser.codeBlock();
-    parser.blockquote();
-    parser.header();
-    parser.ul();
-    parser.horizontalRow();
-    parser.image();
-    if (this.isRoot()) {
-      parser.paragraph();
-    }
-
-    // inline elements
-    parser.link();
-    parser.bold();
-    parser.italic();
-    parser.code();
-    parser.small();
-
-    return parser.result();
-  });
+  protected parsedText = computed(() =>
+    this.parser.parse(this.content(), { isRoot: this.isRoot() }),
+  );
   protected CompType = CompType;
 }
