@@ -19,6 +19,8 @@ export const POST_CATEGORY = new InjectionToken<string>('post_category', {
 @Injectable()
 export class PostClient {
   category = inject(POST_CATEGORY);
+  private readonly pendingPosts = new Map<string, Promise<BlogPost>>();
+
   cache = new GavListCache<BlogPost>(
     readFbCollection<BlogPost>('posts', {
       orderBy: 'date',
@@ -28,13 +30,25 @@ export class PostClient {
     }),
   );
 
-  async post(id: string): Promise<BlogPost> {
+  /** Concurrent callers share a read. A failed read can be retried immediately. */
+  post(id: string): Promise<BlogPost> {
     const foundPost = this.cache.get(id);
-    if (foundPost) return foundPost;
+    if (foundPost) return Promise.resolve(foundPost);
 
-    const posts = await readFbDocument<BlogPost>(`posts/${id}`);
-    this.cache.put(posts);
-    return posts;
+    const pending = this.pendingPosts.get(id);
+    if (pending) return pending;
+
+    const request = readFbDocument<BlogPost>(`posts/${id}`)
+      .then((post) => {
+        this.cache.put(post);
+        return post;
+      })
+      .finally(() => {
+        this.pendingPosts.delete(id);
+      });
+
+    this.pendingPosts.set(id, request);
+    return request;
   }
 
   async savePost(post: Partial<BlogPost> & { id: string }): Promise<BlogPost> {
